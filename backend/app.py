@@ -23,8 +23,15 @@ load_dotenv()
 app = Flask(__name__)
 
 # Enable frontend communication
+frontend_origins = ["http://localhost:5173"]
+
+frontend_url = os.getenv("FRONTEND_URL")
+
+if frontend_url:
+    frontend_origins.append(frontend_url.rstrip("/"))
+
 CORS(app, resources={
-    r"/api/*": {"origins": "http://localhost:5173"}
+    r"/api/*": {"origins": frontend_origins}
 })
 
 # Connect to MongoDB
