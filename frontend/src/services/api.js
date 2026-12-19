@@ -1,7 +1,5 @@
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:5000/api";
-console.log("API BASE URL:", API_BASE_URL);
+const API_BASE_URL = "https://blanketrun1.onrender.com/api";
 
 export async function apiRequest(endpoint, options = {}) {
   const token = localStorage.getItem("token");
